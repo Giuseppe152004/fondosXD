@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fondos No Reembolsables XD | Convocatorias América Latina 2025</title>
+    <meta name="description"
+        content="Descubre más de 4000 fuentes de financiamiento no reembolsable para emprendedores, PYMES, ONGs y proyectos de impacto en América Latina. Perú, México, Colombia, Argentina, Chile y más.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-gradient"></div>
+        <div class="bg-particles" id="particles"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">💰</span>
+                <span class="logo-text">Fondos<span class="logo-accent">XD</span></span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="#nosotros" class="nav-link">Nosotros</a>
+                <a href="#convocatorias" class="nav-link">Convocatorias</a>
+                <a href="#servicios" class="nav-link">Servicios</a>
+                <a href="#casos-exito" class="nav-link">Casos de Éxito</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+            </div>
+            <a href="#convocatorias" class="nav-cta">Ver Convocatorias</a>
+            <button class="nav-auth-btn" id="authBtn">🔐 Iniciar Sesión</button>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#inicio" class="mobile-link">Inicio</a>
+        <a href="#nosotros" class="mobile-link">Nosotros</a>
+        <a href="#convocatorias" class="mobile-link">Convocatorias</a>
+        <a href="#servicios" class="mobile-link">Servicios</a>
+        <a href="#casos-exito" class="mobile-link">Casos de Éxito</a>
+        <a href="#contacto" class="mobile-link">Contacto</a>
+    </div>
+
+    <!-- Auth Modal (Login / Register) -->
+    <div class="modal-overlay" id="authModal" style="display: none;">
+        <div class="modal-content modal-auth">
+            <button class="modal-close" id="modalClose">&times;</button>
+
+            <!-- Tabs -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabLogin" data-tab="login">Iniciar Sesión</button>
+                <button class="auth-tab" id="tabRegister" data-tab="register">Crear Cuenta</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <h2 class="modal-title">🔐 Bienvenido</h2>
+                <div class="form-group">
+                    <label for="loginEmail">Correo o Usuario</label>
+                    <input type="text" id="loginEmail" name="email" required placeholder="admin o tu@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" name="password" required placeholder="Tu contraseña">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Ingresar</button>
+                <p class="auth-message error" id="loginError" style="display: none;">Credenciales inválidas</p>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form" style="display: none;">
+                <h2 class="modal-title">📝 Crear Cuenta</h2>
+                <div class="form-group">
+                    <label for="registerNombre">Nombre (opcional)</label>
+                    <input type="text" id="registerNombre" name="nombre" placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Correo Electrónico *</label>
+                    <input type="email" id="registerEmail" name="email" required placeholder="tu@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Contraseña *</label>
+                    <input type="password" id="registerPassword" name="password" required
+                        placeholder="Mínimo 6 caracteres">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword2">Confirmar Contraseña *</label>
+                    <input type="password" id="registerPassword2" name="password2" required
+                        placeholder="Repite tu contraseña">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Crear Cuenta</button>
+                <p class="auth-message error" id="registerError" style="display: none;"></p>
+                <p class="auth-message success" id="registerSuccess" style="display: none;">¡Cuenta creada! Ahora puedes
+                    iniciar sesión.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-icon">🚀</span>
+                <span>+4000 Fuentes de Financiamiento</span>
+            </div>
+            <h1 class="hero-title">
+                Convierte tu <span class="gradient-text">Proyecto</span><br>
+                en <span class="gradient-text">Realidad</span>
+            </h1>
+            <p class="hero-subtitle">
+                Plataforma de fondos no reembolsables con más de 4,000 fuentes de financiamiento.
+                Filtra por país, sector y monto económico. ¡Encuentra tu oportunidad HOY MISMO!
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="statConvocatorias">4000+</span>
+                    <span class="stat-label">Fuentes</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" id="statPaises">9</span>
+                    <span class="stat-label">Países</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" id="statMonto">$500M+</span>
+                    <span class="stat-label">Disponibles</span>
+                </div>
+            </div>
+            <div class="hero-cta">
+                <a href="#convocatorias" class="btn btn-primary">
+                    <span>Ver Convocatorias</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+                <a href="#nosotros" class="btn btn-secondary">
+                    <span>¿Cómo Funciona?</span>
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-card hero-card-1">
+                <div class="card-icon">💰</div>
+                <div class="card-content">
+                    <span class="card-amount">$500,000</span>
+                    <span class="card-label">Fondo Máximo</span>
+                </div>
+            </div>
+            <div class="hero-card hero-card-2">
+                <div class="card-icon">🌎</div>
+                <div class="card-content">
+                    <span class="card-amount">América Latina</span>
+                    <span class="card-label">Cobertura Total</span>
+                </div>
+            </div>
+            <div class="hero-card hero-card-3">
+                <div class="card-icon">✅</div>
+                <div class="card-content">
+                    <span class="card-amount">100%</span>
+                    <span class="card-label">No Reembolsable</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nosotros / Qué es la plataforma -->
+    <section class="about-section" id="nosotros">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">¿Qué es la plataforma?</span>
+                <h2 class="section-title">Fondos No Reembolsables para América Latina</h2>
+                <p class="section-subtitle">Conectamos tu proyecto con fondos internacionales que NO tienes que devolver
+                </p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="about-description">
+                        Además del Gobierno, existen <strong>Organismos Internacionales</strong> que otorgan subsidios a
+                        fondo perdido,
+                        fondos no reembolsables, fondos concursables o donativos en todas las regiones de
+                        <strong>México, Colombia, Perú, Bolivia, Chile, Argentina</strong> y más países de América
+                        Latina.
+                    </p>
+                    <p class="about-description">
+                        Estos fondos están enfocados en: <strong>generación de empleo, acceso a la educación, salud,
+                            desarrollo tecnológico, fomento económico y medio ambiente</strong>.
+                    </p>
+                    <a href="#convocatorias" class="btn btn-primary">
+                        <span>¡Encuentra tu oportunidad!</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Beneficiarios Grid -->
+            <div class="beneficiaries-grid">
+                <div class="beneficiary-card">
+                    <div class="beneficiary-icon">🚀</div>
+                    <h3>Emprendedores</h3>
+                    <p>Capital semilla, financiar ideas innovadoras o pilotos de negocio que impulsan el autoempleo o
+                        impacto social local.</p>
+                </div>
+                <div class="beneficiary-card">
+                    <div class="beneficiary-icon">🏢</div>
+                    <h3>Empresas</h3>
+                    <p>Recursos para equipo de trabajo industrial, tecnológico, de energía, logístico para generación de
+                        empleo.</p>
+                </div>
+                <div class="beneficiary-card">
+                    <div class="beneficiary-icon">📊</div>
+                    <h3>PYMES</h3>
+                    <p>Subsidios para digitalización, mejorar cadena de valor, aumentar ventas, innovación sin recurrir
+                        a créditos.</p>
+                </div>
+                <div class="beneficiary-card">
+                    <div class="beneficiary-icon">🌾</div>
+                    <h3>Agroindustria</h3>
+                    <p>Maquinaria, cultivo, transformación de alimentos, acceso al agua, energías limpias y
+                        capacitación.</p>
+                </div>
+                <div class="beneficiary-card">
+                    <div class="beneficiary-icon">📚</div>
+                    <h3>Educación</h3>
+                    <p>Mejorar infraestructura, equipo escolar, tecnológico e implementar programas educativos
+                        innovadores.</p>
+                </div>
+                <div class="beneficiary-card">
+                    <div class="beneficiary-icon">🤝</div>
+                    <h3>OSC y ONG</h3>
+                    <p>Fondos para programas sociales: salud, educación, género, empleo, justicia, cultura o
+                        ambientales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Convocatorias / Novedades Section -->
+    <section class="convocatorias-section" id="convocatorias">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Últimas Novedades Enero 2026</span>
+                <h2 class="section-title">Convocatorias a Fondo Perdido e Inversión de Impacto</h2>
+                <p class="section-subtitle">Conecta con más de 4000 fuentes de financiamiento enfocado a diferentes
+                    sectores</p>
+            </div>
+
+            <!-- Dashboard Layout: Sidebar + Content -->
+            <div class="dashboard-layout">
+                <!-- Sidebar Filters -->
+                <aside class="filters-sidebar">
+                    <div class="sidebar-header">
+                        <h3>🔍 Filtros</h3>
+                    </div>
+
+                    <div class="search-box">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="M21 21l-4.35-4.35" />
+                        </svg>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Buscar...">
+                    </div>
+
+                    <div class="filter-section">
+                        <label class="filter-label">🌎 País</label>
+                        <select id="filterPais" class="filter-select">
+                            <option value="">Todos los países</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-section">
+                        <label class="filter-label">📂 Categoría</label>
+                        <select id="filterCategoria" class="filter-select">
+                            <option value="">Todas las categorías</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-section">
+                        <label class="filter-label">💰 Monto Máximo</label>
+                        <select id="filterMonto" class="filter-select">
+                            <option value="">Cualquier monto</option>
+                            <option value="10000">Hasta $10,000</option>
+                            <option value="50000">Hasta $50,000</option>
+                            <option value="100000">Hasta $100,000</option>
+                            <option value="500000">Hasta $500,000</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-filter-clear" id="btnLimpiarFiltros">
+                        <span>✕ Limpiar Filtros</span>
+                    </button>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="content-area">
+                    <!-- Results Count -->
+                    <div class="results-info">
+                        <span id="resultsCount">Cargando convocatorias...</span>
+                    </div>
+
+                    <!-- Convocatorias Grid -->
+                    <div class="convocatorias-grid" id="convocatoriasGrid">
+                        <!-- Cards will be inserted here by JavaScript -->
+                    </div>
+
+                    <!-- Loading State -->
+                    <div class="loading-state" id="loadingState">
+                        <div class="loading-spinner"></div>
+                        <p>Cargando convocatorias...</p>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div class="empty-state" id="emptyState" style="display: none;">
+                        <div class="empty-icon">🔍</div>
+                        <h3>No se encontraron convocatorias</h3>
+                        <p>Intenta con otros filtros o términos de búsqueda</p>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo Funciona Section -->
+    <section class="how-it-works" id="como-funciona">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Paso a Paso</span>
+                <h2 class="section-title">Descubre cómo funciona la plataforma</h2>
+                <p class="section-subtitle">Accede a más de 4 mil fuentes de financiamiento a fondo perdido</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">🔍</div>
+                    <h3>Explora</h3>
+                    <p>Navega por nuestro catálogo de convocatorias filtradas por país, sector y monto económico.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">📋</div>
+                    <h3>Selecciona</h3>
+                    <p>Encuentra la convocatoria perfecta para tu proyecto y revisa los requisitos detallados.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">📝</div>
+                    <h3>Aplica</h3>
+                    <p>Prepara tu propuesta con nuestras guías y aplica directamente a la convocatoria.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">🎉</div>
+                    <h3>Obtén Fondos</h3>
+                    <p>Recibe financiamiento 100% no reembolsable para hacer realidad tu proyecto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guías Prácticas Section -->
+    <section class="guides-section" id="guias">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Recursos de Aprendizaje</span>
+                <h2 class="section-title">Guías Prácticas de Fondos Perdidos</h2>
+                <p class="section-subtitle">Elabora de forma fácil y efectiva tu Plan de Negocios o Proyecto Social</p>
+            </div>
+
+            <div class="guides-content">
+                <div class="guide-text">
+                    <p>
+                        Accede a nuestras <strong>guías exclusivas</strong> para el acceso a fondos perdidos.
+                        Comprende cómo son los fondos no reembolsables por país y sector productivo.
+                    </p>
+                    <p>
+                        Las guías serán tu acceso directo a oportunidades increíbles de financiamiento y crecimiento.
+                    </p>
+                </div>
+
+                <div class="guides-grid">
+                    <div class="guide-card">
+                        <div class="guide-icon">📖</div>
+                        <h4>Plan de Negocios</h4>
+                        <p>Guía completa para estructurar tu plan de negocios y conseguir financiamiento.</p>
+                        <a href="#" class="guide-link">Descargar Guía →</a>
+                    </div>
+                    <div class="guide-card">
+                        <div class="guide-icon">🎯</div>
+                        <h4>Proyecto Social</h4>
+                        <p>Aprende a elaborar proyectos de impacto social que atraigan fondos perdidos.</p>
+                        <a href="#" class="guide-link">Descargar Guía →</a>
+                    </div>
+                    <div class="guide-card">
+                        <div class="guide-icon">🌎</div>
+                        <h4>Fondos por País</h4>
+                        <p>Conoce las oportunidades específicas para tu país en América Latina.</p>
+                        <a href="#" class="guide-link">Descargar Guía →</a>
+                    </div>
+                    <div class="guide-card">
+                        <div class="guide-icon">💡</div>
+                        <h4>Propuestas Ganadoras</h4>
+                        <p>Ejemplos reales de propuestas que han obtenido financiamiento exitosamente.</p>
+                        <a href="#" class="guide-link">Descargar Guía →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Section -->
+    <section class="services-section" id="servicios">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Nuestros Servicios</span>
+                <h2 class="section-title">Transformamos la manera en que accedes a financiamiento</h2>
+                <p class="section-subtitle">Contamos con experiencia técnica para conectar tus proyectos con fondos no
+                    reembolsables</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card service-featured">
+                    <div class="service-badge">MÁS POPULAR</div>
+                    <div class="service-icon">🖥️</div>
+                    <h3>Plataforma de Convocatorias</h3>
+                    <p class="service-subtitle">ENCUENTRA FINANCIAMIENTO INMEDIATO</p>
+                    <p>Plataforma de Fondos Perdidos no reembolsables, con más de 4,000 fuentes de financiamiento.
+                        Explora oportunidades filtradas por país, sector, monto económico y fecha de cierre.</p>
+                    <ul class="service-features">
+                        <li>✓ +4,000 fuentes de financiamiento</li>
+                        <li>✓ Filtros inteligentes</li>
+                        <li>✓ Actualización diaria</li>
+                        <li>✓ Guías exclusivas</li>
+                    </ul>
+                    <a href="#convocatorias" class="btn btn-primary">Explorar Plataforma</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🤝</div>
+                    <h3>Consultoría de Acompañamiento</h3>
+                    <p class="service-subtitle">A FONDOS PERDIDOS</p>
+                    <p>Construye paso a paso tu propuesta a fondos perdidos con acompañamiento experto.</p>
+                    <ul class="service-features">
+                        <li>✓ Para Emprendedores</li>
+                        <li>✓ Para Empresas y PYMES</li>
+                        <li>✓ Para OSC y ONG</li>
+                        <li>✓ Para Agroindustria</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-secondary">Contactar</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Ciencia de Datos</h3>
+                    <p class="service-subtitle">LA ESTRATEGIA MÁS EFECTIVA</p>
+                    <p>Te ayudamos a construir tu propia base de datos y transformarla en reportes claros con IA.</p>
+                    <ul class="service-features">
+                        <li>✓ Análisis de datos</li>
+                        <li>✓ Reportes automatizados</li>
+                        <li>✓ Inteligencia artificial</li>
+                        <li>✓ Dashboards personalizados</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-secondary">Más Información</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="categorias">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Sectores</span>
+                <h2 class="section-title">Explora por Categoría</h2>
+                <p class="section-subtitle">Encuentra fondos específicos para tu sector</p>
+            </div>
+            <div class="categories-grid" id="categoriasGrid">
+                <!-- Categories will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Casos de Éxito Section -->
+    <section class="success-section" id="casos-exito">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Historias Reales</span>
+                <h2 class="section-title">Casos de Éxito</h2>
+                <p class="section-subtitle">Conoce personas y organizaciones que han logrado obtener fondos</p>
+            </div>
+
+            <div class="success-intro">
+                <p>
+                    Nuestro modelo en la implementación de proyectos económicos, sociales y medioambientales,
+                    así como nuestra experiencia nacional e internacional ante entidades financiadoras nos ha
+                    permitido lograr con éxito la obtención de fondos perdidos o fondos de inversión de impacto.
+                </p>
+            </div>
+
+            <div class="success-grid">
+                <div class="success-card">
+                    <div class="success-image">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400"
+                            alt="Caso de éxito 1">
+                    </div>
+                    <div class="success-content">
+                        <div class="success-amount">$75,000 USD</div>
+                        <h4>Cooperativa Agrícola "Los Andes"</h4>
+                        <p>Perú - Maquinaria agrícola y sistemas de riego tecnificado para 120 familias productoras.</p>
+                        <span class="success-tag">Agroindustria</span>
+                    </div>
+                </div>
+
+                <div class="success-card">
+                    <div class="success-image">
+                        <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=400"
+                            alt="Caso de éxito 2">
+                    </div>
+                    <div class="success-content">
+                        <div class="success-amount">$150,000 USD</div>
+                        <h4>Startup TechSol México</h4>
+                        <p>México - Plataforma de educación digital para comunidades rurales con impacto en 5,000
+                            estudiantes.</p>
+                        <span class="success-tag">Tecnología</span>
+                    </div>
+                </div>
+
+                <div class="success-card">
+                    <div class="success-image">
+                        <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400"
+                            alt="Caso de éxito 3">
+                    </div>
+                    <div class="success-content">
+                        <div class="success-amount">$200,000 USD</div>
+                        <h4>Fundación Vida Verde</h4>
+                        <p>Colombia - Programa de reforestación y empleo verde para comunidades vulnerables.</p>
+                        <span class="success-tag">Medio Ambiente</span>
+                    </div>
+                </div>
+
+                <div class="success-card">
+                    <div class="success-image">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400"
+                            alt="Caso de éxito 4">
+                    </div>
+                    <div class="success-content">
+                        <div class="success-amount">$50,000 USD</div>
+                        <h4>Academia Deportiva Futuro</h4>
+                        <p>Argentina - Programa deportivo y educativo para niños en barrios marginados de Buenos Aires.
+                        </p>
+                        <span class="success-tag">Educación</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reconocimientos Section -->
+    <section class="recognition-section" id="reconocimientos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Credenciales</span>
+                <h2 class="section-title">Reconocimientos</h2>
+                <p class="section-subtitle">Reconocimientos otorgados por diversas instituciones de prestigio</p>
+            </div>
+
+            <div class="recognition-grid">
+                <div class="recognition-card">
+                    <div class="recognition-icon">🏛️</div>
+                    <h4>Gobiernos</h4>
+                    <p>Reconocimiento por contribución al desarrollo económico regional</p>
+                </div>
+                <div class="recognition-card">
+                    <div class="recognition-icon">🎓</div>
+                    <h4>Universidades</h4>
+                    <p>Colaboración con instituciones educativas de prestigio</p>
+                </div>
+                <div class="recognition-card">
+                    <div class="recognition-icon">🌐</div>
+                    <h4>Organismos Internacionales</h4>
+                    <p>Alianzas con organizaciones de impacto global</p>
+                </div>
+                <div class="recognition-card">
+                    <div class="recognition-icon">⭐</div>
+                    <h4>Excelencia</h4>
+                    <p>Profesionalismo y compromiso reconocido internacionalmente</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>¿Listo para impulsar tu proyecto?</h2>
+                <p>Descubre la convocatoria perfecta para ti y accede a fondos no reembolsables hoy mismo.</p>
+                <a href="#convocatorias" class="btn btn-primary btn-large">
+                    <span>Explorar Convocatorias</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+            <div class="cta-decoration">
+                <div class="cta-circle cta-circle-1"></div>
+                <div class="cta-circle cta-circle-2"></div>
+                <div class="cta-circle cta-circle-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section class="admin-panel" id="adminPanel" style="display: none;">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">🔒 Panel Exclusivo</span>
+                <h2 class="section-title">Panel de Administración</h2>
+                <p class="section-subtitle">Agrega nuevas convocatorias a la plataforma</p>
+            </div>
+
+            <div class="admin-form-container">
+                <form id="adminConvocatoriaForm" class="admin-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="adminTitulo">Título de la Convocatoria *</label>
+                            <input type="text" id="adminTitulo" name="titulo" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminDescripcion">Descripción *</label>
+                        <textarea id="adminDescripcion" name="descripcion" rows="4" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="adminPais">País</label>
+                            <select id="adminPais" name="pais_id"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminCategoria">Categoría</label>
+                            <select id="adminCategoria" name="categoria_id"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="adminMontoMin">Monto Mínimo (USD)</label>
+                            <input type="number" id="adminMontoMin" name="monto_minimo" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="adminMontoMax">Monto Máximo (USD)</label>
+                            <input type="number" id="adminMontoMax" name="monto_maximo" min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="adminFechaInicio">Fecha de Inicio</label>
+                            <input type="date" id="adminFechaInicio" name="fecha_inicio">
+                        </div>
+                        <div class="form-group">
+                            <label for="adminFechaFin">Fecha de Cierre</label>
+                            <input type="date" id="adminFechaFin" name="fecha_fin">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminInstitucion">Institución</label>
+                        <input type="text" id="adminInstitucion" name="institucion">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="adminUrl">URL de la Convocatoria</label>
+                            <input type="url" id="adminUrl" name="url_convocatoria" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label for="adminImagen">URL de Imagen</label>
+                            <input type="url" id="adminImagen" name="imagen_url" placeholder="https://...">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large">💾 Guardar Convocatoria</button>
+                    <p class="form-success" id="formSuccess" style="display: none;">✅ Convocatoria creada exitosamente
+                    </p>
+                    <p class="form-error" id="formError" style="display: none;">❌ Error al crear la convocatoria</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">
+                        <span class="logo-icon">💰</span>
+                        <span class="logo-text">Fondos<span class="logo-accent">XD</span></span>
+                    </a>
+                    <p>Conectando proyectos con oportunidades de financiamiento no reembolsable en toda América Latina.
+                    </p>
+                    <div class="footer-contact-info">
+                        <p>📧 <a href="mailto:contacto@fondosxd.com">contacto@fondosxd.com</a></p>
+                        <p>📱 +51 999 888 777</p>
+                        <p>📍 Lima, Perú</p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#convocatorias">Convocatorias</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#casos-exito">Casos de Éxito</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Sectores</h4>
+                    <ul>
+                        <li><a href="#categorias">Emprendedores</a></li>
+                        <li><a href="#categorias">PYMES</a></li>
+                        <li><a href="#categorias">Agroindustria</a></li>
+                        <li><a href="#categorias">Educación</a></li>
+                        <li><a href="#categorias">ONGs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Política de Devolución</a></li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">📸</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">💼</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Fondos No Reembolsables XD. Todos los derechos reservados.</p>
+                <p>¡Gracias por visitarnos! 🙌</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+    </button>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
